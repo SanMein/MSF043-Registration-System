@@ -263,7 +263,7 @@ class MSFApp {
         }
 
         try {
-            // Build the QR from the values validated immediately above.
+            // QR-сводка формируется по значениям, прошедшим проверку.
             await CodeGenerator.generateQRCodeWithText(clipboardText);
 
             const blob = await new Promise((resolve, reject) => {
