@@ -34,7 +34,7 @@ class MSFApp {
                 const parsedArchive = JSON.parse(savedArchive);
 
                 if (!Array.isArray(parsedArchive)) {
-                    throw new TypeError('Формат архива должен быть массивом записей.');
+                    throw new TypeError('Некорректная структура локального архива: ожидается массив записей.');
                 }
 
                 this.archive = parsedArchive;
@@ -45,7 +45,7 @@ class MSFApp {
 
                 this.auditCounter = lastArchiveId + 1;
             } catch (error) {
-                console.error('Не удалось загрузить архив MSF из локального хранилища:', error);
+                console.error('Локальный архив MSF не загружен:', error);
                 this.archive = [];
                 this.auditCounter = 1;
             }
@@ -108,7 +108,7 @@ class MSFApp {
         this.archiveButton = document.createElement('button');
         this.archiveButton.id = 'archive-button';
         this.archiveButton.className = 'archive-btn hidden';
-        this.archiveButton.innerHTML = 'АРХИВ';
+        this.archiveButton.innerHTML = 'АРХИВ ЗАПИСЕЙ';
         this.archiveButton.addEventListener('click', () => this.showArchiveWindow());
         document.body.appendChild(this.archiveButton);
         this.updateArchiveButton();
@@ -121,23 +121,23 @@ class MSFApp {
         const selectedUnit = document.querySelector('input[name="unit"]:checked');
 
         if (!callsign) {
-            this.showNotification('Введите позывной оперативника', 'warning');
+            this.showNotification('Укажите позывной оперативника.', 'warning');
             return false;
         }
         if (!this.validateCallsign(callsign)) {
-            this.showNotification('Позывной: 2-8 символов, только кириллица, без цифр', 'warning');
+            this.showNotification('Позывной должен содержать от 2 до 8 букв кириллицы. Цифры не допускаются.', 'warning');
             return false;
         }
         if (!dsid) {
-            this.showNotification('Введите DS-ID оперативника', 'warning');
+            this.showNotification('Укажите DS-ID оперативника.', 'warning');
             return false;
         }
         if (!selectedService) {
-            this.showNotification('Выберите корпус', 'warning');
+            this.showNotification('Не указана корпусная принадлежность.', 'warning');
             return false;
         }
         if (!selectedUnit) {
-            this.showNotification('Выберите подразделение/взвод', 'warning');
+            this.showNotification('Не указано формирование либо отсутствие назначения.', 'warning');
             return false;
         }
 
@@ -197,7 +197,7 @@ class MSFApp {
             this.updateQRCode();
         }
 
-        this.showNotification('Код MSF сгенерирован', 'success');
+        this.showNotification('Код MSF сформирован.', 'success');
     }
 
     generateAuditNumber() {
@@ -214,7 +214,7 @@ class MSFApp {
             this.updateQRCode();
         }
 
-        this.showNotification('Аудит MSF сгенерирован', 'success');
+        this.showNotification('Номер аудита MSF сформирован.', 'success');
     }
 
     generateBothCodes() {
@@ -233,7 +233,7 @@ class MSFApp {
 
         this.addToArchive('BOTH_CODES', `${codes.msfCode} | ${codes.auditNumber}`, null);
 
-        this.showNotification('Оба кода сгенерированы', 'success');
+        this.showNotification('Код MSF и номер аудита сформированы.', 'success');
     }
 
     async registerOperator() {
@@ -242,7 +242,7 @@ class MSFApp {
         }
 
         if (!this.currentCodes.msfCode || !this.currentCodes.auditNumber) {
-            this.showNotification('Сначала сгенерируйте оба кода (MSF и Аудит)', 'warning');
+            this.showNotification('Для оформления регистрационной сводки предварительно сформируйте оба кода: MSF и аудит.', 'warning');
             return;
         }
 
@@ -258,7 +258,7 @@ class MSFApp {
 
         const qrCanvas = document.getElementById('qr-code');
         if (!qrCanvas) {
-            this.showNotification('QR-код не найден', 'error');
+            this.showNotification('Элемент QR-кода не обнаружен.', 'error');
             return;
         }
 
@@ -271,7 +271,7 @@ class MSFApp {
                     if (result) {
                         resolve(result);
                     } else {
-                        reject(new Error('Не удалось подготовить QR-изображение.'));
+                        reject(new Error('Не удалось сформировать изображение QR-кода.'));
                     }
                 }, 'image/png');
             });
@@ -285,26 +285,26 @@ class MSFApp {
             try {
                 await navigator.clipboard.writeText(clipboardText);
             } catch (textError) {
-                console.warn('Текст не скопирован отдельно, но изображение скопировано');
+                console.warn('Текстовая сводка не скопирована; QR-изображение скопировано.');
             }
 
-            this.showNotification('Данные скопированы в буфер обмена', 'success');
+            this.showNotification('Регистрационная сводка скопирована в буфер обмена.', 'success');
 
             this.addToArchive('REGISTRATION',
                 `${callsign} | ${serviceAbbr} | ${unitAbbr} | ${msfCode} | ${auditNumber}`,
                 callsign);
 
         } catch (error) {
-            console.error('Ошибка копирования:', error);
+            console.error('Не удалось скопировать регистрационные данные:', error);
 
             try {
                 await navigator.clipboard.writeText(clipboardText);
-                this.showNotification('Не удалось скопировать QR-код (изображение), но текст скопирован', 'warning');
+                this.showNotification('QR-изображение не скопировано. Текстовая сводка скопирована.', 'warning');
                 this.addToArchive('REGISTRATION',
                     `${callsign} | ${serviceAbbr} | ${unitAbbr} | ${msfCode} | ${auditNumber}`,
                     callsign);
             } catch (textError) {
-                this.showNotification('Не удалось скопировать данные. Попробуйте вручную.', 'error');
+                this.showNotification('Копирование не выполнено. Проверьте разрешения браузера.', 'error');
             }
         }
     }
@@ -320,11 +320,11 @@ class MSFApp {
 
             CodeGenerator.generateQRCodeWithText(qrText)
                 .then(() => {
-                    this.showNotification('QR-код обновлён', 'success');
+                    this.showNotification('QR-код регистрационной сводки обновлён.', 'success');
                 })
                 .catch(error => {
-                    console.error('QR generation error:', error);
-                    this.showNotification('Ошибка генерации QR-кода', 'error');
+                    console.error('Ошибка формирования QR-кода:', error);
+                    this.showNotification('Не удалось сформировать QR-код.', 'error');
                 });
         }
     }
@@ -352,7 +352,7 @@ class MSFApp {
 
     updateArchiveButton() {
         if (this.archiveButton) {
-            this.archiveButton.innerHTML = `АРХИВ (${this.archive.length})`;
+            this.archiveButton.innerHTML = `АРХИВ ЗАПИСЕЙ (${this.archive.length})`;
         }
         const archiveCountSpan = document.getElementById('archive-count');
         if (archiveCountSpan) {
@@ -380,25 +380,25 @@ class MSFApp {
             case "GAMMAC-917230485619827364012398172034-TACOPS":
                 level = "Γ-GAMMA";
                 color = "gamma";
-                message = "Уровень доступа Gamma авторизован";
+                message = "Код допуска принят. Уровень Γ-GAMMA установлен.";
                 this.archiveButton.classList.add('hidden');
                 break;
             case "BETACX-042918637561290837465120934576-CMDOPS":
                 level = "Β-BETA";
                 color = "beta";
-                message = "Уровень доступа Beta авторизован";
+                message = "Код допуска принят. Уровень Β-BETA установлен.";
                 this.archiveButton.classList.add('hidden');
                 break;
             case "ALPHAC-781296540128399317460325120458-GENCOM":
                 level = "Α-ALPHA";
                 color = "alpha";
-                message = "Уровень доступа Alpha авторизован - Архив разблокирован";
+                message = "Код допуска принят. Уровень Α-ALPHA установлен. Доступ к архиву предоставлен.";
                 this.archiveButton.classList.remove('hidden');
                 break;
             default:
                 level = "Δ-DELTA";
                 color = "delta";
-                message = "Доступ запрещён - Уровень Delta восстановлен";
+                message = "Код допуска не принят. Установлен уровень Δ-DELTA.";
                 this.archiveButton.classList.add('hidden');
         }
 
@@ -424,7 +424,7 @@ class MSFApp {
 
         const searchInput = document.createElement('input');
         searchInput.type = 'text';
-        searchInput.placeholder = 'ПОИСК ПО КОДУ ИЛИ ПОЗЫВНОМУ...';
+        searchInput.placeholder = 'ПОИСК ПО КОДУ, ТИПУ ОПЕРАЦИИ, ДАТЕ ИЛИ ПОЗЫВНОМУ';
         searchInput.className = 'archive-search';
         searchInput.value = this.currentSearchTerm;
         searchInput.addEventListener('input', (e) => {
@@ -433,7 +433,7 @@ class MSFApp {
         });
 
         const exportBtn = document.createElement('button');
-        exportBtn.textContent = 'ЭКСПОРТ';
+        exportBtn.textContent = 'ВЫГРУЗИТЬ JSON';
         exportBtn.className = 'btn-export';
         exportBtn.addEventListener('click', () => this.exportArchive());
 
@@ -444,9 +444,7 @@ class MSFApp {
         if (this.archive.length === 0) {
             archiveLog.innerHTML = `
                 <div class="empty-archive">
-                    <span>📭</span>
-                    <p>АРХИВ ПУСТ</p>
-                    <p style="font-size: 0.7rem; margin-top: 0.5rem;">Нет сгенерированных кодов для отображения.</p>
+                    <p>В локальном архиве отсутствуют регистрационные записи.</p>
                 </div>
             `;
         } else {
@@ -475,9 +473,8 @@ class MSFApp {
         if (sorted.length === 0) {
             archiveLog.innerHTML = `
                 <div class="empty-archive">
-                    <span>🔍</span>
-                    <p>НИЧЕГО НЕ НАЙДЕНО</p>
-                    <p style="font-size: 0.7rem; margin-top: 0.5rem;">По запросу "${this.escapeHtml(this.currentSearchTerm)}" ничего не найдено.</p>
+                    <p>По заданному критерию записи не обнаружены.</p>
+                    <p>Критерий поиска: «${this.escapeHtml(this.currentSearchTerm)}».</p>
                 </div>
             `;
             return;
@@ -489,11 +486,11 @@ class MSFApp {
         table.innerHTML = `
             <thead>
                 <tr>
-                    <th style="width: 40px;">#</th>
-                    <th style="width: 140px;">ВРЕМЯ</th>
-                    <th style="width: 90px;">ТИП</th>
-                    <th style="width: 100px;">ПОЗЫВНОЙ</th>
-                    <th>КОД</th>
+                    <th style="width: 40px;">№</th>
+                    <th style="width: 140px;">ДАТА И ВРЕМЯ</th>
+                    <th style="width: 110px;">ОПЕРАЦИЯ</th>
+                    <th style="width: 110px;">ПОЗЫВНОЙ</th>
+                    <th>РЕГИСТРАЦИОННЫЕ ДАННЫЕ</th>
                 </tr>
             </thead>
             <tbody>
@@ -503,11 +500,11 @@ class MSFApp {
                     switch(entry.type) {
                         case 'MSF_CODE':
                             badgeClass = 'badge-msf';
-                            badgeText = 'MSF КОД';
+                            badgeText = 'КОД MSF';
                             break;
                         case 'AUDIT_MSF':
                             badgeClass = 'badge-audit';
-                            badgeText = 'АУДИТ';
+                            badgeText = 'АУДИТ MSF';
                             break;
                         case 'BOTH_CODES':
                             badgeClass = 'badge-both';
@@ -515,7 +512,7 @@ class MSFApp {
                             break;
                         case 'REGISTRATION':
                             badgeClass = 'badge-reg';
-                            badgeText = 'РЕГИСТР.';
+                            badgeText = 'РЕГИСТРАЦИЯ';
                             break;
                         default:
                             badgeClass = 'badge-msf';
@@ -544,9 +541,9 @@ class MSFApp {
                 if (codeCell) {
                     const code = codeCell.textContent;
                     navigator.clipboard.writeText(code).then(() => {
-                        this.showNotification('Код скопирован в буфер обмена', 'success');
+                        this.showNotification('Код скопирован в буфер обмена.', 'success');
                     }).catch(() => {
-                        this.showNotification('Не удалось скопировать код', 'error');
+                        this.showNotification('Не удалось скопировать код.', 'error');
                     });
                 }
             });
@@ -559,7 +556,7 @@ class MSFApp {
 
     exportArchive() {
         if (this.archive.length === 0) {
-            this.showNotification('Архив пуст, нечего экспортировать', 'warning');
+            this.showNotification('Экспорт не выполнен: локальный архив не содержит записей.', 'warning');
             return;
         }
 
@@ -580,7 +577,7 @@ class MSFApp {
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
 
-        this.showNotification(`Экспортировано ${this.archive.length} записей`, 'success');
+        this.showNotification(`Экспортировано записей: ${this.archive.length}.`, 'success');
     }
 
     escapeHtml(text) {
@@ -590,13 +587,13 @@ class MSFApp {
     }
 
     clearArchive() {
-        if (confirm('ОЧИСТИТЬ АРХИВ? Это действие нельзя отменить.')) {
+        if (confirm('Удалить все записи локального архива? Операция не может быть отменена.')) {
             this.archive = [];
             this.auditCounter = 1;
             this.currentSearchTerm = '';
             this.updateArchiveButton();
             this.saveArchiveToLocalStorage();
-            this.showNotification('Архив очищен', 'success');
+            this.showNotification('Локальный архив очищен.', 'success');
             this.closeArchiveWindow();
         }
     }

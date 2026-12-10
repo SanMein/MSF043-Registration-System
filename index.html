@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="MSF-D-Control — регистратура оперативника ЧВК MSF-043. Генерация регистрационных кодов, QR-кодов и локальный архив.">
+    <meta name="description" content="MSF-D-Control — система формирования регистрационных кодов и сводок личного состава ЧВК «MSF-043».">
     <meta name="theme-color" content="#15101F">
-    <title>Генератор кодов MSF | Регистратура оперативника</title>
+    <title>MSF-D-Control | Регистрационная система ЧВК «MSF-043»</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" type="image/png" href="assets/msf-logo.png">
 </head>
@@ -15,14 +15,14 @@
     <header class="header">
         <div class="header-content">
             <div class="logo-wrapper">
-                <img src="assets/msf-logo.png" alt="MSF" class="logo">
+                <img src="assets/msf-logo.png" alt="Эмблема ЧВК «MSF-043»" class="logo">
             </div>
             <div class="title">
                 <h1>MSF-D-Control</h1>
-                <span class="subtitle">РЕГИСТРАТУРА ОПЕРАТИВНИКА</span>
+                <span class="subtitle">РЕГИСТРАЦИЯ ЛИЧНОГО СОСТАВА</span>
             </div>
             <div class="access-display">
-                <span>УРОВЕНЬ ДОСТУПА: </span>
+                <span>УРОВЕНЬ ДОПУСКА: </span>
                 <span id="access-level" class="access-level delta">Δ-DELTA</span>
             </div>
         </div>
@@ -30,73 +30,73 @@
 
     <main class="main-container">
         <div class="panel">
-            <h2>РЕГИСТРАЦИЯ ОПЕРАТИВНИКА</h2>
-            <p class="panel-description">Заполните данные сотрудника перед генерацией кодов</p>
+            <h2>РЕГИСТРАЦИОННЫЕ ДАННЫЕ ОПЕРАТИВНИКА</h2>
+            <p class="panel-description">Форма предназначена для внесения регистрационных сведений и формирования кодов MSF. Присвоение и изменение основного боевого грейда и уровня корпуса настоящей формой не производится.</p>
 
-            <!-- Блок регистрации оперативника -->
+            <!-- Регистрационные сведения оперативника -->
             <div class="registration-block">
                 <div class="form-row">
                     <div class="form-group">
                         <label for="callsign">ПОЗЫВНОЙ ОПЕРАТИВНИКА</label>
-                        <input type="text" id="callsign" placeholder="пример: ЯСТРЕБ" maxlength="8" class="form-input">
-                        <span class="input-hint">2-8 символов, только кириллица, без цифр</span>
+                        <input type="text" id="callsign" placeholder="Укажите позывной" maxlength="8" class="form-input">
+                        <span class="input-hint">От 2 до 8 букв кириллицы. Цифры не допускаются.</span>
                     </div>
                     <div class="form-group">
                         <label for="dsid">DS-ID</label>
-                        <input type="text" id="dsid" placeholder="пример: 123456789012345678" maxlength="32" class="form-input">
-                        <span class="input-hint">Discord ID оперативника</span>
+                        <input type="text" id="dsid" placeholder="Идентификатор Discord" maxlength="32" class="form-input">
+                        <span class="input-hint">Идентификатор учётной записи Discord. Не более 32 символов.</span>
                     </div>
                 </div>
 
-                <!-- Выбор корпуса -->
+                <!-- Выбор корпусной принадлежности -->
                 <div class="form-group">
-                    <label>КОРПУС</label>
+                    <label>КОРПУСНАЯ ПРИНАДЛЕЖНОСТЬ</label>
                     <div class="service-selector">
                         <label class="service-card">
-                            <input type="radio" name="service" value="SSC" data-abbr="SSC" data-name="Strike Service Corps">
+                            <input type="radio" name="service" value="SSC" data-abbr="SSC" data-name="Корпус ударного обеспечения">
                             <div class="service-card-content">
                                 <span class="service-abbr">SSC</span>
-                                <span class="service-title">Strike Service Corps</span>
-                                <span class="service-desc">Штурмовой корпус</span>
+                                <span class="service-title">КУО — Корпус ударного обеспечения</span>
+                                <span class="service-desc">Основной боевой компонент Компании.</span>
                             </div>
                         </label>
                         <label class="service-card">
-                            <input type="radio" name="service" value="RSC" data-abbr="RSC" data-name="Recon Service Corps">
+                            <input type="radio" name="service" value="RSC" data-abbr="RSC" data-name="Корпус разведывательного обеспечения">
                             <div class="service-card-content">
                                 <span class="service-abbr">RSC</span>
-                                <span class="service-title">Recon Service Corps</span>
-                                <span class="service-desc">Разведывательно-Снайперский корпус</span>
+                                <span class="service-title">КРО — Корпус разведывательного обеспечения</span>
+                                <span class="service-desc">Разведка, наблюдение и огневая поддержка.</span>
                             </div>
                         </label>
                         <label class="service-card">
-                            <input type="radio" name="service" value="MSC" data-abbr="MSC" data-name="Medical Service Corps">
+                            <input type="radio" name="service" value="MSC" data-abbr="MSC" data-name="Корпус медицинского обеспечения">
                             <div class="service-card-content">
                                 <span class="service-abbr">MSC</span>
-                                <span class="service-title">Medical Service Corps</span>
-                                <span class="service-desc">Медицинский корпус</span>
+                                <span class="service-title">КМО — Корпус медицинского обеспечения</span>
+                                <span class="service-desc">Медицинское обеспечение личного состава.</span>
                             </div>
                         </label>
                         <label class="service-card">
-                            <input type="radio" name="service" value="TSC" data-abbr="TSC" data-name="Technical Service Corps">
+                            <input type="radio" name="service" value="TSC" data-abbr="TSC" data-name="Корпус технического обеспечения">
                             <div class="service-card-content">
                                 <span class="service-abbr">TSC</span>
-                                <span class="service-title">Technical Service Corps</span>
-                                <span class="service-desc">Технический корпус</span>
+                                <span class="service-title">КТО — Корпус технического обеспечения</span>
+                                <span class="service-desc">Транспортное, техническое и инженерное обеспечение.</span>
                             </div>
                         </label>
                     </div>
                 </div>
 
-                <!-- Выбор подразделения/взвода -->
+                <!-- Выбор формирования -->
                 <div class="form-group" style="margin-top: 1.5rem;">
-                    <label>ПОДРАЗДЕЛЕНИЕ / ВЗВОД</label>
+                    <label>ФОРМИРОВАНИЕ</label>
                     <div class="unit-selector">
                         <label class="unit-card">
-                            <input type="radio" name="unit" value="NONE" data-abbr="—" data-name="Не назначено">
+                            <input type="radio" name="unit" value="NONE" data-abbr="—" data-name="Без формирования">
                             <div class="unit-card-content">
                                 <span class="unit-abbr">—</span>
-                                <span class="unit-title">Без назначения</span>
-                                <span class="unit-desc">Стандартный штат MSF</span>
+                                <span class="unit-title">Не закреплён</span>
+                                <span class="unit-desc">Корпусная принадлежность сохраняется.</span>
                             </div>
                         </label>
                         <label class="unit-card">
@@ -104,7 +104,7 @@
                             <div class="unit-card-content">
                                 <span class="unit-abbr">USF</span>
                                 <span class="unit-title">Universal Strike Force</span>
-                                <span class="unit-desc">Элитный универсальный отряд</span>
+                                <span class="unit-desc">Формирование; не заменяет корпусную принадлежность.</span>
                             </div>
                         </label>
                         <label class="unit-card">
@@ -112,82 +112,94 @@
                             <div class="unit-card-content">
                                 <span class="unit-abbr">DMS</span>
                                 <span class="unit-title">Double MilSec</span>
-                                <span class="unit-desc">Двойная специализация</span>
+                                <span class="unit-desc">Формирование; не заменяет корпусную принадлежность.</span>
                             </div>
                         </label>
                         <label class="unit-card">
-                            <input type="radio" name="unit" value="FD" data-abbr="FD" data-name="Field Demons">
+                            <input type="radio" name="unit" value="FD" data-abbr="FD" data-name="Feld Demons">
                             <div class="unit-card-content">
                                 <span class="unit-abbr">FD</span>
-                                <span class="unit-title">Field Demons</span>
-                                <span class="unit-desc">Диверсионно-тактический взвод</span>
+                                <span class="unit-title">Feld Demons</span>
+                                <span class="unit-desc">Взвод, указанный в Положении в числе формирований.</span>
                             </div>
                         </label>
                     </div>
                 </div>
             </div>
 
-            <!-- Блок справки по корпусам -->
+            <!-- Справочные сведения о корпусах согласно Положению -->
             <div class="help-section">
                 <div class="help-header">
-                    <span class="help-icon">📋</span>
-                    <span>СПРАВКА ПО СЛУЖБАМ (КОРПУСАМ)</span>
+                    <span class="help-icon" aria-hidden="true">01</span>
+                    <span>СПРАВКА О КОРПУСНОЙ ПРИНАДЛЕЖНОСТИ</span>
                 </div>
                 <div class="help-content">
                     <div class="help-item" data-service="SSC">
-                        <strong>SSC (Strike Service Corps)</strong> — Штурмовой корпус<br>
-                        SSC является основным боевым компонентом ЧВК и предназначен для ведения непосредственного огневого контакта с противником, выполнения задач по захвату, удержанию и зачистке объектов, а также обеспечения огневого давления на противника в ходе операций.
+                        <strong>КУО — Корпус ударного обеспечения (код формы: SSC)</strong>
+                        КУО является основным боевым компонентом ЧВК «MSF-043». Корпус предназначен для ведения непосредственного огневого контакта с противником, захвата, удержания и зачистки объектов, а также обеспечения огневого давления на противника в ходе операций.
                     </div>
                     <div class="help-item" data-service="RSC">
-                        <strong>RSC (Recon Service Corps)</strong> — Разведывательно-Снайперский корпус<br>
-                        RSC является специализированным разведывательно-снайперским компонентом ЧВК "MSF-043" и предназначен для ведения высокоточного огня на средних и дальних дистанциях, уничтожения приоритетных целей, ведения наблюдения, сбора разведывательной информации, корректировки действий подразделений, а также обеспечения огневой поддержки в интересах штурмовых и иных подразделений.
+                        <strong>КРО — Корпус разведывательного обеспечения (код формы: RSC)</strong>
+                        КРО предназначен для ведения высокоточного огня на средних и дальних дистанциях, наблюдения, сбора разведывательной информации, корректировки действий подразделений и огневой поддержки в интересах штурмовых и иных подразделений.
                     </div>
                     <div class="help-item" data-service="MSC">
-                        <strong>MSC (Medical Service Corps)</strong> — Медицинский корпус<br>
-                        MSC является профильным медицинским компонентом ЧВК "MSF-043" и предназначен для обеспечения сохранения жизни, здоровья и боеспособности личного состава в ходе выполнения служебных и боевых задач.
+                        <strong>КМО — Корпус медицинского обеспечения (код формы: MSC)</strong>
+                        КМО обеспечивает сохранение жизни, здоровья и боеспособности личного состава. В задачи корпуса входят оказание медицинской помощи, стабилизация пострадавших, подготовка к эвакуации и контроль состояния личного состава в ходе операции.
                     </div>
                     <div class="help-item" data-service="TSC">
-                        <strong>TSC (Technical Service Corps)</strong> — Технический корпус<br>
-                        TSC является профильным техническим компонентом ЧВК "MSF-043" и предназначен для обеспечения подразделений транспортными средствами, техническими средствами ведения боя, инженерными ресурсами и средствами огневой поддержки, а также для поддержания их исправного состояния и эффективного применения в ходе операций.
+                        <strong>КТО — Корпус технического обеспечения (код формы: TSC)</strong>
+                        КТО обеспечивает подразделения транспортными средствами, техническими средствами, инженерными ресурсами и средствами огневой поддержки, а также поддерживает их исправное состояние и готовность к применению.
                     </div>
+                    <div class="help-item" data-service="KVS">
+                        <strong>КВС — Корпус внешних связей</strong>
+                        КВС является тыловым дипломатическим компонентом ЧВК «MSF-043». Корпус обеспечивает взаимодействие Компании с партнёрскими организациями, потенциальными заказчиками, союзными структурами и иными заинтересованными сторонами. В его задачи входят поддержание внешних связей, информационная и рекрутинговая работа, участие в переговорах и подготовка соглашений.
+                        <p class="input-hint">КВС предусмотрен Положением, однако выбор данного корпуса в текущей регистрационной форме не предусмотрен.</p>
+                    </div>
+                    <p class="input-hint">Обозначения SSC, RSC, MSC и TSC сохранены в регистрационных данных и QR-сводке. Их соответствие обозначениям Положения указано в наименованиях корпусов.</p>
                 </div>
             </div>
 
-            <!-- Блок справки по подразделениям -->
             <div class="help-section">
                 <div class="help-header">
-                    <span class="help-icon">⚔️</span>
-                    <span>СПРАВКА ПО ПОДРАЗДЕЛЕНИЯМ / ВЗВОДАМ</span>
+                    <span class="help-icon" aria-hidden="true">02</span>
+                    <span>СПРАВКА О ФОРМИРОВАНИЯХ</span>
                 </div>
                 <div class="help-content">
+                    <div class="help-item">
+                        Формирование является структурной единицей ЧВК «MSF-043», не относится к корпусам и не заменяет корпусную принадлежность оперативника. Формирование может иметь собственную иерархию, должностные категории и порядок зачисления.
+                    </div>
                     <div class="help-item" data-unit="USF">
-                        <strong>USF (Universal Strike Force)</strong> — Элитное подразделение<br>
-                        Оперативники USF обладают универсальной боевой подготовкой по всем четырём корпусам (SSC, RSC, MSC, TSC). Каждый боец обязан владеть компетенциями всех служб и не имеет права отказываться от выполнения задач по любой из специализаций. Требование к кандидатам: грейд не ниже K3, уровень родного корпуса не ниже XXX-2.
+                        <strong>USF — Universal Strike Force</strong>
+                        Подразделение, указанное в Положении в качестве примера формирования ЧВК «MSF-043».
                     </div>
                     <div class="help-item" data-unit="DMS">
-                        <strong>DMS (Double MilSec)</strong> — Взвод двойной специализации<br>
-                        Оперативники DMS владеют компетенциями двух корпусов на выбор. Повышение уровня происходит синхронно по обеим специализациям. Оперативник не имеет права отказываться от выполнения задач по любой из выбранных специализаций. Требование к кандидатам: грейд не ниже K2, положительная характеристика.
+                        <strong>DMS — Double MilSec</strong>
+                        Подразделение, указанное в Положении в качестве примера формирования ЧВК «MSF-043».
                     </div>
                     <div class="help-item" data-unit="FD">
-                        <strong>FD (Field Demons)</strong> — Диверсионно-тактический взвод<br>
-                        Специализированный тактический взвод для диверсионных атак в тылу противника, нейтрализации приоритетных целей, прорыва обороны и эвакуации. Оперативники обязаны владеть компетенциями своего корпуса на уровне не ниже XXX-2. Набор осуществляется на добровольной основе.
+                        <strong>FD — Feld Demons</strong>
+                        Взвод, указанный в Положении в качестве примера формирования ЧВК «MSF-043».
+                    </div>
+                    <div class="help-item" data-unit="SKIVR">
+                        <strong>СКИВР — Служба контроля исполнения и внутренней ревизии</strong>
+                        Формирование, указанное в Положении. Выбор СКИВР в текущей регистрационной форме не предусмотрен.
                     </div>
                     <div class="help-item" data-unit="NONE">
-                        <strong>Не назначено</strong> — Стандартный штат MSF<br>
-                        Оперативник не закреплён за специализированным взводом и выполняет задачи в составе линейных подразделений своего корпуса.
+                        <strong>Не закреплён за формированием</strong>
+                        Оперативник не отнесён к отдельному формированию. Корпусная принадлежность и основной боевой грейд учитываются самостоятельно.
                     </div>
                 </div>
             </div>
 
             <div class="controls">
                 <button id="generate-msf-code" class="generate-btn">
-                    СГЕНЕРИРОВАТЬ КОД MSF
+                    СФОРМИРОВАТЬ КОД MSF
                 </button>
                 <button id="generate-audit-number" class="generate-btn">
-                    СГЕНЕРИРОВАТЬ АУДИТ MSF
+                    СФОРМИРОВАТЬ НОМЕР АУДИТА
                 </button>
                 <button id="generate-both" class="generate-btn primary">
-                    СГЕНЕРИРОВАТЬ ОБА КОДА
+                    СФОРМИРОВАТЬ ОБА КОДА
                 </button>
             </div>
 
@@ -195,19 +207,19 @@
                 <div class="result-section">
                     <h3>КОД MSF</h3>
                     <div id="msf-code" class="code-output">
-                        Код MSF появится здесь
+                        Код MSF не сформирован
                     </div>
                     <div id="msf-timestamp" class="timestamp"></div>
                 </div>
                 <div class="result-section">
-                    <h3>АУДИТ MSF</h3>
+                    <h3>НОМЕР АУДИТА MSF</h3>
                     <div id="audit-number" class="code-output">
-                        Аудит MSF появится здесь
+                        Номер аудита не сформирован
                     </div>
                     <div id="audit-timestamp" class="timestamp"></div>
                 </div>
                 <div class="qr-section">
-                    <h3>QR-КОД</h3>
+                    <h3>QR-КОД РЕГИСТРАЦИОННОЙ СВОДКИ</h3>
                     <canvas id="qr-code" class="qr-code" role="img" aria-label="QR-код регистрационных данных"></canvas>
                     <div class="qr-info">
                         <div class="info-item">
@@ -227,16 +239,16 @@
                             <span id="qr-audit-number">—</span>
                         </div>
                         <div class="info-item">
-                            <span>КОРПУС:</span>
+                            <span>КОД КОРПУСА:</span>
                             <span id="qr-service-abbr">—</span>
                         </div>
                         <div class="info-item">
-                            <span>ВЗВОД:</span>
+                            <span>ФОРМИРОВАНИЕ:</span>
                             <span id="qr-unit-abbr">—</span>
                         </div>
                     </div>
                     <button id="register-btn" class="register-btn">
-                        РЕГИСТРАЦИЯ
+                        КОПИРОВАТЬ РЕГИСТРАЦИОННУЮ СВОДКУ
                     </button>
                 </div>
             </div>
@@ -246,8 +258,8 @@
     <footer class="footer">
         <div class="footer-content">
             <div class="access-input">
-                <span>> КОД ДОСТУПА: </span>
-                <input type="text" id="access-code-input" placeholder="Введите код доступа" maxlength="60">
+                <span>КОД ДОПУСКА:</span>
+                <input type="text" id="access-code-input" placeholder="Введите код допуска" maxlength="60">
             </div>
         </div>
     </footer>
@@ -255,9 +267,9 @@
     <div id="archive-window" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="archive-title">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 id="archive-title">АРХИВ КОДОВ <span id="archive-count" class="archive-counter"></span></h3>
+                <h3 id="archive-title">АРХИВ РЕГИСТРАЦИОННЫХ ЗАПИСЕЙ <span id="archive-count" class="archive-counter"></span></h3>
                 <div class="modal-controls">
-                    <button id="clear-archive" class="btn-secondary">ОЧИСТИТЬ</button>
+                    <button id="clear-archive" class="btn-secondary">ОЧИСТИТЬ АРХИВ</button>
                     <button id="close-archive" class="btn-close">×</button>
                 </div>
             </div>
