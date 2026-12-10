@@ -26,8 +26,8 @@ class CodeGenerator {
                 margin: 1,
                 width: 180,
                 color: {
-                    dark: '#9B5AAF',
-                    light: '#1a1a1a'
+                    dark: '#20124D',
+                    light: '#F2ECFA'
                 }
             }, (error) => {
                 if (error) {

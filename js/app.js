@@ -28,10 +28,30 @@ class MSFApp {
 
     loadArchiveFromLocalStorage() {
         const savedArchive = localStorage.getItem('msfArchive');
+
         if (savedArchive) {
-            this.archive = JSON.parse(savedArchive);
-            this.updateArchiveButton();
+            try {
+                const parsedArchive = JSON.parse(savedArchive);
+
+                if (!Array.isArray(parsedArchive)) {
+                    throw new TypeError('Формат архива должен быть массивом записей.');
+                }
+
+                this.archive = parsedArchive;
+                const lastArchiveId = this.archive.reduce((maxId, entry) => {
+                    const entryId = Number(entry?.auditId ?? entry?.id);
+                    return Number.isFinite(entryId) ? Math.max(maxId, entryId) : maxId;
+                }, 0);
+
+                this.auditCounter = lastArchiveId + 1;
+            } catch (error) {
+                console.error('Не удалось загрузить архив MSF из локального хранилища:', error);
+                this.archive = [];
+                this.auditCounter = 1;
+            }
         }
+
+        this.updateArchiveButton();
     }
 
     saveArchiveToLocalStorage() {
@@ -91,6 +111,7 @@ class MSFApp {
         this.archiveButton.innerHTML = 'АРХИВ';
         this.archiveButton.addEventListener('click', () => this.showArchiveWindow());
         document.body.appendChild(this.archiveButton);
+        this.updateArchiveButton();
     }
 
     validateOperatorData() {
@@ -242,7 +263,18 @@ class MSFApp {
         }
 
         try {
-            const blob = await new Promise(resolve => qrCanvas.toBlob(resolve, 'image/png'));
+            // Build the QR from the values validated immediately above.
+            await CodeGenerator.generateQRCodeWithText(clipboardText);
+
+            const blob = await new Promise((resolve, reject) => {
+                qrCanvas.toBlob(result => {
+                    if (result) {
+                        resolve(result);
+                    } else {
+                        reject(new Error('Не удалось подготовить QR-изображение.'));
+                    }
+                }, 'image/png');
+            });
 
             await navigator.clipboard.write([
                 new ClipboardItem({
@@ -579,15 +611,6 @@ class MSFApp {
         notification.textContent = message;
         notification.className = `notification ${type}`;
         notification.classList.remove('hidden');
-
-        const colors = {
-            success: '#5a8a5a',
-            error: '#8a5a5a',
-            warning: '#8a7a5a',
-            info: '#5a7a8a'
-        };
-
-        notification.style.borderLeftColor = colors[type] || colors.info;
 
         setTimeout(() => {
             notification.style.transition = 'all 0.3s ease';

@@ -3,12 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MSF-D-Control — регистратура оперативника ЧВК MSF-043. Генерация регистрационных кодов, QR-кодов и локальный архив.">
+    <meta name="theme-color" content="#15101F">
     <title>Генератор кодов MSF | Регистратура оперативника</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" type="image/png" href="assets/msf-logo.png">
 </head>
 <body>
-    <div class="background-overlay"></div>
+    <div class="background-overlay" aria-hidden="true"></div>
 
     <header class="header">
         <div class="header-content">
@@ -206,7 +208,7 @@
                 </div>
                 <div class="qr-section">
                     <h3>QR-КОД</h3>
-                    <canvas id="qr-code" class="qr-code"></canvas>
+                    <canvas id="qr-code" class="qr-code" role="img" aria-label="QR-код регистрационных данных"></canvas>
                     <div class="qr-info">
                         <div class="info-item">
                             <span>ПОЗЫВНОЙ:</span>
@@ -250,10 +252,10 @@
         </div>
     </footer>
 
-    <div id="archive-window" class="modal hidden">
+    <div id="archive-window" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="archive-title">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>АРХИВ КОДОВ <span id="archive-count" class="archive-counter"></span></h3>
+                <h3 id="archive-title">АРХИВ КОДОВ <span id="archive-count" class="archive-counter"></span></h3>
                 <div class="modal-controls">
                     <button id="clear-archive" class="btn-secondary">ОЧИСТИТЬ</button>
                     <button id="close-archive" class="btn-close">×</button>
@@ -263,7 +265,7 @@
         </div>
     </div>
 
-    <div id="notification" class="notification hidden"></div>
+    <div id="notification" class="notification hidden" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
     <script src="js/generator.js"></script>
